@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        :root {
+            --primary: #0088cc; /* Website Blue Theme */
+            --secondary: #00bcd4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --hero-bg: linear-gradient(135deg, #0088cc 0%, #00bcd4 100%);
+        }
+
+        body {
+            background: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            background: var(--hero-bg);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .cart-btn {
+            background: var(--hero-bg);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,136,204,0.3);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: var(--hero-bg);
+            padding: 50px 5%;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 17px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+        }
+
+        /* Top Category Title */
+        .top-title-container {
+            padding: 20px 5% 0;
+            text-align: center;
+        }
+
+        .top-title {
+            display: inline-block;
+            background: #e0f2fe;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            border: 1px solid #bae6fd;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 20px 4%;
+        }
+
+        @media (min-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-image-wrap {
+            position: relative;
+            background: #f8fafc;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .card-image-wrap .icon-fallback {
+            font-size: 50px;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .badge-discount {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: #ef4444;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .badge-stock {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #10b981;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .badge-stock.out {
+            background: #64748b;
+        }
+
+        .card-content {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            text-align: center;
+        }
+
+        .card-rating {
+            color: #fbbf24;
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 32px;
+        }
+
+        .card-price-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #f8fafc;
+            padding: 6px;
+            border-radius: 8px;
+            margin-top: auto;
+            margin-bottom: 8px;
+        }
+
+        .card-old-price {
+            color: #94a3b8;
+            font-size: 11px;
+            text-decoration: line-through;
+            font-weight: 500;
+        }
+
+        .card-new-price {
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .btn-view-details {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-view-details:hover {
+            background: #0077b3;
+        }
+
+        .btn-out-of-stock {
+            background: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-choose-section {
+            padding: 10px 4% 40px;
+        }
+
+        .why-choose-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .why-choose-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .why-choose-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .why-choose-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .why-icon {
+            width: 40px;
+            height: 40px;
+            background: #e0f2fe;
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .why-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .why-text p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f1f5f9;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #64748b;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 220px;
+            background: #f1f5f9;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .detail-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .detail-image i {
+            font-size: 80px;
+            color: var(--primary);
+        }
+
+        .detail-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+        }
+
+        .detail-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-info-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+        }
+
+        .detail-rating { margin: 0; text-align: right; }
+
+        .detail-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--dark);
+            overflow-wrap: anywhere;
+        }
+
+        .detail-price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 0;
+        }
+
+        .detail-price {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .detail-old-price {
+            font-size: 16px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .detail-desc {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-features {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 8px;
+        }
+
+        .detail-features li {
+            padding: 9px 11px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #334155;
+            font-size: 13px;
+            line-height: 1.45;
+            background: var(--light);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-features li i {
+            color: var(--success);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-buy-now {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .btn-buy-now:hover {
+            box-shadow: 0 8px 20px rgba(16,185,129,0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-telegram {
+            width: 100%;
+            background: linear-gradient(135deg, #0088cc, #00bcd4);
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+            text-decoration: none;
+        }
+
+        .btn-telegram:hover {
+            box-shadow: 0 8px 20px rgba(0,136,204,0.4);
+            transform: translateY(-2px);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--hero-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,136,204,0.3);
+        }
+
+        .payment-info {
+            background: #f0f9ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .payment-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .payment-info p {
+            font-size: 13px;
+            color: #475569;
+            margin: 3px 0;
+        }
+
+        .success-content { text-align: center; }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #d1fae5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: var(--success);
+        }
+        .order-id-display {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .track-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .track-input-group input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+        .track-input-group button {
+            padding: 14px 22px;
+            background: var(--hero-bg);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .order-status-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .order-status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-confirmed { background: #dbeafe; color: #1e40af; }
+        .status-delivered { background: #d1fae5; color: #065f46; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            z-index: 3000;
+            font-weight: 600;
+        }
+        .notification.show { transform: translateX(-50%) translateY(0); }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 12px 5%;
+            margin-top: 12px;
+            font-size: 12px;
+            line-height: 1.4;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        footer p { margin: 0; opacity: 0.75; }
+        footer .social {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+        footer .social a {
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        footer .social a:hover { color: var(--secondary); }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+            color: var(--primary);
+            grid-column: 1 / -1;
+        }
+
+        .no-products {
+            text-align: center; 
+            width: 100%; 
+            padding: 50px 20px; 
+            grid-column: 1 / -1;
+            color: #64748b;
+        }
+        .no-products i {
+            font-size: 50px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 12px 4%; }
+            .logo { font-size: 18px; }
+            .cart-btn { padding: 8px 12px; font-size: 12px; }
+            .top-title { font-size: 15px; padding: 8px 20px; }
+            .modal-content { padding: 20px; }
+            .detail-image { height: 180px; }
+            .hero { padding: 40px 5%; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 15px; }
+        }
+        /* ===== Purchase buttons (Buy Now / Telegram Buy) ===== */
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .card-actions .card-btn {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 4px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .btn-view-details + .card-actions { margin-top: 6px; }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-tg {
+            background: var(--hero-bg);
+            color: white;
+        }
+
+        .btn-buy:hover, .btn-tg:hover { filter: brightness(0.93); }
+
+        .action-buttons {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons .btn-buy-now,
+        .action-buttons .btn-telegram {
+            width: auto;
+            flex: 1 1 150px;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .notification.error { background: var(--danger); }
+
+        .track-extra {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .btn-retry {
+            margin-top: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .card-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-store"></i>
+            <span id="siteNameDisplay">স্টোর</span>
+        </div>
+        <button class="cart-btn" onclick="openTrackingModal()">
+            <i class="fas fa-clipboard-list"></i> Track
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-badge"><i class="fas fa-store"></i> অনলাইন প্রোডাক্ট স্টোর</span>
+        <h1 id="heroTitle">স্বাগতম</h1>
+        <p>আমাদের প্রোডাক্ট কালেকশন থেকে পছন্দের আইটেম বেছে নিন, সহজে অর্ডার করুন এবং মোবাইল নম্বর দিয়ে যেকোনো সময় অর্ডারের অবস্থা ট্র্যাক করুন।</p>
+    </section>
+
+    <!-- Top Title -->
+    <div class="top-title-container">
+        <div class="top-title">
+            <i class="fas fa-comment-dots" style="color: var(--primary);"></i> সব ধরনের প্রোডাক্ট
+        </div>
+    </div>
+
+    <!-- Product Grid Container -->
+    <div class="product-grid" id="productGrid">
+        <div class="loading"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section">
+        <div class="why-choose-card">
+            <h2 class="why-choose-title">কেন আমাদের কাছ থেকে নিন?</h2>
+            <div class="why-choose-list">
+                <div class="why-choose-item">
+                    <div class="why-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="why-text">
+                        <h4>সহজ অর্ডার</h4>
+                        <p>কয়েকটি ধাপেই আপনার পছন্দের প্রোডাক্ট অর্ডার করুন</p>
+                    </div>
+                </div>
+                <div class="why-choose-item">
+                    <div class="why-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div class="why-text">
+                        <h4>অর্ডার ট্র্যাকিং</h4>
+                        <p>মোবাইল নম্বর দিয়ে যেকোনো সময় অর্ডারের অবস্থা দেখুন</p>
+                    </div>
+                </div>
+                <div class="why-choose-item">
+                    <div class="why-icon"><i class="fas fa-headset"></i></div>
+                    <div class="why-text">
+                        <h4>টেলিগ্রামে যোগাযোগ</h4>
+                        <p>প্রোডাক্ট সম্পর্কে জানতে টেলিগ্রামে অ্যাডমিনের সাথে কথা বলুন</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="footerYear"></span> <span id="footerSiteName">স্টোর</span>. All rights reserved.</p>
+        <div class="social" id="footerSocial" style="display:none;">
+            <a href="#" id="footerTelegramLink" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="display:none;"><i class="fab fa-telegram"></i></a>
+            <a href="#" id="footerWhatsappLink" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="display:none;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 1. PRODUCT DETAILS MODAL -->
+    <!-- ========================================== -->
+    <div class="modal" id="productDetailModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('productDetailModal')">&times;</button>
+            <div class="detail-image" id="detailImageWrap"></div>
+            <div class="detail-card detail-info-card">
+                <h2 class="detail-title" id="detailTitle"></h2>
+                <div class="detail-info-row">
+                    <div class="detail-price-box">
+                        <span class="detail-price" id="detailPrice"></span>
+                        <span class="detail-old-price" id="detailOldPrice"></span>
+                    </div>
+                    <div class="card-rating detail-rating" id="detailRating" style="display:none;"></div>
+                </div>
+            </div>
+            <div class="detail-card" id="detailDescCard">
+                <h3 class="detail-card-title"><i class="fas fa-align-left"></i> বিবরণ</h3>
+                <p class="detail-desc" id="detailDesc"></p>
+            </div>
+            <div class="detail-card" id="detailFeaturesCard" style="display:none;">
+                <h3 class="detail-card-title"><i class="fas fa-list-check"></i> বৈশিষ্ট্য</h3>
+                <ul class="detail-features" id="detailFeatures"></ul>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" class="btn-buy-now" id="btnBuyNow" onclick="openCheckoutForm()">
+                    <i class="fas fa-shopping-cart"></i> Buy Now
+                </button>
+                <button type="button" class="btn-telegram" id="btnTelegram" onclick="telegramBuy()">
+                    <i class="fab fa-telegram"></i> Telegram Buy
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. CHECKOUT / ORDER FORM MODAL -->
+    <!-- ========================================== -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('checkoutModal')">&times;</button>
+            <h2 style="margin-bottom:15px;">🛒 অর্ডার কনফার্ম করুন</h2>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="payment-info">
+                    <h4><i class="fas fa-box"></i> নির্বাচিত প্রোডাক্ট</h4>
+                    <p><strong id="checkoutProductName"></strong> — <strong id="checkoutProductPrice"></strong></p>
+                </div>
+                <div class="form-group">
+                    <label>আপনার নাম *</label>
+                    <input type="text" id="name" required maxlength="100" placeholder="যেমন: রহিম উদ্দিন">
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল নম্বর *</label>
+                    <input type="tel" id="phone" required placeholder="01XXXXXXXXX" pattern="01[0-9]{9}" maxlength="11" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                    <label>পেমেন্ট মেথড *</label>
+                    <select id="payment" required>
+                        <option value="">-- সিলেক্ট করুন --</option>
+                        <option value="bKash">বিকাশ (bKash)</option>
+                        <option value="Nagad">নগদ (Nagad)</option>
+                        <option value="Rocket">রকেট (Rocket)</option>
+                    </select>
+                </div>
+
+                <div class="payment-info">
+                    <h4><i class="fas fa-info-circle"></i> পেমেন্ট নির্দেশনা</h4>
+                    <p id="paymentNumberRow">বিকাশ/নগদ নম্বর: <strong id="adminPaymentNumber"></strong></p>
+                    <p id="paymentNoteRow">টাকা পাঠানোর পর অর্ডার কনফার্ম করুন</p>
+                    <p id="paymentMissingRow" style="display:none;">পেমেন্টের তথ্য জানতে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>
+                </div>
+
+                <input type="hidden" id="orderProductName" value="">
+                <input type="hidden" id="orderProductPrice" value="">
+
+                <button type="submit" class="submit-btn" id="submitOrderBtn">
+                    <i class="fas fa-check-circle"></i> অর্ডার সাবমিট করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. SUCCESS MODAL -->
+    <!-- ========================================== -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>🎉 অর্ডার সফল হয়েছে!</h2>
+            <p style="color:#64748b; font-size:14px; margin-top:10px;">আমরা শীঘ্রই আপনার সাথে যোগাযোগ করবো</p>
+            <div class="order-id-display" id="orderIdDisplay"></div>
+            <p style="font-size:14px; color:#475569; margin-bottom:20px;">
+                আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। <br> Order ID টি সংরক্ষণ করুন। ট্র্যাক করতে পারবেন।
+            </p>
+            <button class="submit-btn" onclick="trackLastOrder()">অর্ডার ট্র্যাক করুন</button>
+            <button class="btn-retry" style="background:#64748b;" onclick="closeModal('successModal')">ঠিক আছে</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. TRACKING MODAL -->
+    <!-- ========================================== -->
+    <div class="modal" id="trackingModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('trackingModal')">&times;</button>
+            <h2>📦 আপনার অর্ডার ট্র্যাক করুন</h2>
+            <p style="color:#64748b; font-size:14px; margin-bottom:20px;">মোবাইল নম্বর দিয়ে অর্ডার খুঁজুন</p>
+
+            <input type="text" id="trackOrderId" class="track-extra" placeholder="Order ID (ঐচ্ছিক) যেমন: #TE-123456" maxlength="30">
+            <div class="track-input-group">
+                <input type="tel" id="trackPhone" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric">
+                <button onclick="trackOrders()"><i class="fas fa-search"></i> খুঁজুন</button>
+            </div>
+            <div id="orderResult">
+                <div style="text-align:center; padding:30px; color:#94a3b8;">
+                    <i class="fas fa-search" style="font-size:40px; margin-bottom:10px;"></i>
+                    <p>অর্ডার খুঁজতে নম্বর দিন</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle" id="notifIcon"></i> <span id="notifText"></span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FIREBASE SDK -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, get, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // 🔥 Existing Firebase config (unchanged)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAKI_kjfPQ2aj1i0RCg7cbtlTCmyLbuN4c",
+            authDomain: "bot-sell-c844c.firebaseapp.com",
+            databaseURL: "https://bot-sell-c844c-default-rtdb.firebaseio.com",
+            projectId: "bot-sell-c844c",
+            storageBucket: "bot-sell-c844c.firebasestorage.app",
+            messagingSenderId: "609258963902",
+            appId: "1:609258963902:web:b182dabc58b6cdd6caafef"
+        };
+
+        // NOTE: a successful initializeApp() does NOT prove the database is reachable.
+        // Real connectivity is verified by the actual reads/writes below (with timeouts).
+        try {
+            const app = initializeApp(firebaseConfig);
+            window.db = getDatabase(app);
+            window.firebaseReady = true;
+        } catch (err) {
+            console.error('Firebase init error:', err);
+            window.firebaseReady = false;
+        }
+
+        window.dbRef = ref;
+        window.dbSet = set;
+        window.dbGet = get;
+        window.dbPush = push;
+        window.dbQuery = query;
+        window.dbOrderByChild = orderByChild;
+        window.dbEqualTo = equalTo;
+    </script>
+
+    <!-- ========================================== -->
+    <!-- MAIN SCRIPT -->
+    <!-- ========================================== -->
+    <script>
+        let globalProducts = [];
+        let globalSettings = {};
+        let currentProduct = null;   // product open in details modal
+        let checkoutProduct = null;  // product being purchased
+        let isSubmitting = false;    // blocks duplicate submits
+        let pendingOrder = null;     // {key, orderId} reused on retry so retries never create duplicates
+        let notifTimer = null;
+
+        const FB_TIMEOUT = 15000;
+
+        // ===== HELPERS =====
+        function isReady() {
+            return !!(window.firebaseReady && window.db && window.dbRef && window.dbGet);
+        }
+
+        function withTimeout(promise, ms) {
+            let t;
+            const timeout = new Promise((_, reject) => {
+                t = setTimeout(() => reject(new Error('timeout')), ms);
+            });
+            return Promise.race([promise, timeout]).finally(() => clearTimeout(t));
+        }
+
+        function esc(v) {
+            return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function safeImageUrl(u) {
+            if (typeof u !== 'string') return '';
+            u = u.trim();
+            if (!u) return '';
+            if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+\/=]+$/i.test(u)) return u;
+            try {
+                const x = new URL(u);
+                if (x.protocol === 'https:' || x.protocol === 'http:') return x.href;
+            } catch (e) { /* invalid URL */ }
+            return '';
+        }
+
+        function safeIcon(c) {
+            return (typeof c === 'string' && /^[a-z0-9 \-]{1,60}$/i.test(c.trim())) ? c.trim() : 'fas fa-box';
+        }
+
+        function priceNum(p) {
+            const n = Number(p.price);
+            return (p.price !== '' && p.price !== null && p.price !== undefined && isFinite(n) && n >= 0) ? n : NaN;
+        }
+
+        function isOutOfStock(p) {
+            return p.stock !== undefined && p.stock !== null && p.stock !== '' && Number(p.stock) <= 0;
+        }
+
+        function normalizeProducts(data) {
+            if (!data || typeof data !== 'object') return [];
+            return Object.entries(data)
+                .filter(([k, v]) => v && typeof v === 'object')
+                .map(([k, v]) => {
+                    const hasId = v.id !== undefined && v.id !== null && String(v.id) !== '';
+                    return Object.assign({}, v, { id: hasId ? String(v.id) : k });
+                });
+        }
+
+        function normalizeFeatures(f) {
+            let arr = [];
+            if (Array.isArray(f)) arr = f;
+            else if (typeof f === 'string') arr = f.split(/\r?\n/);
+            else if (f && typeof f === 'object') arr = Object.values(f);
+            return arr.map(x => String(x === null || x === undefined ? '' : x).trim()).filter(Boolean);
+        }
+
+        function findProduct(id) {
+            return globalProducts.find(x => String(x.id) === String(id));
+        }
+
+        // Real rating only: shown when the product has a valid rating value
+        function ratingHTML(p) {
+            const r = Number(p.rating);
+            if (!(r > 0 && r <= 5)) return '';
+            const full = Math.round(r);
+            let s = '';
+            for (let i = 0; i < 5; i++) s += `<i class="${i < full ? 'fas' : 'far'} fa-star"></i>`;
+            return s + ` <span style="color:#64748b; margin-left:4px;">${r.toFixed(1)}</span>`;
+        }
+
+        function getTelegramInfo() {
+            let raw = globalSettings.telegram;
+            if (typeof raw !== 'string') return null;
+            raw = raw.trim();
+            if (!raw) return null;
+            let user = null;
+            const m = raw.match(/^(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.me\/([A-Za-z][A-Za-z0-9_]{4,31})\/?(?:\?.*)?$/i);
+            if (m) {
+                user = m[1];
+            } else {
+                const u = raw.replace(/^@/, '');
+                if (/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(u)) user = u;
+            }
+            if (!user) return null;
+            return { user: user, url: 'https://t.me/' + user };
+        }
+
+        function openExternal(url) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function showNotif(msg, isError) {
+            const n = document.getElementById('notification');
+            document.getElementById('notifText').textContent = msg;
+            document.getElementById('notifIcon').className = isError ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+            n.classList.toggle('error', !!isError);
+            n.classList.add('show');
+            clearTimeout(notifTimer);
+            notifTimer = setTimeout(() => n.classList.remove('show'), isError ? 4500 : 3000);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // ===== LOAD DATA ON STARTUP =====
+        function showGridMessage(icon, title, text, withRetry) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = `
+                <div class="no-products">
+                    <i class="${icon}"></i>
+                    <h3>${esc(title)}</h3>
+                    <p>${esc(text)}</p>
+                    ${withRetry ? '<button class="btn-retry" id="retryLoadBtn"><i class="fas fa-redo"></i> আবার চেষ্টা করুন</button>' : ''}
+                </div>
+            `;
+            if (withRetry) document.getElementById('retryLoadBtn').addEventListener('click', initApp);
+        }
+
+        async function initApp() {
+            document.getElementById('productGrid').innerHTML =
+                '<div class="loading"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</div>';
+
+            if (!isReady()) {
+                updateUISettings();
+                showGridMessage('fas fa-exclamation-triangle', 'ডাটাবেস সংযোগ করা যায়নি',
+                    'ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।', true);
+                return;
+            }
+
+            let settingsFailed = false;
+            try {
+                const setSnap = await withTimeout(window.dbGet(window.dbRef(window.db, 'settings')), FB_TIMEOUT);
+                const val = setSnap.exists() ? setSnap.val() : {};
+                globalSettings = (val && typeof val === 'object') ? val : {};
+            } catch (e) {
+                console.error('Settings load error', e);
+                settingsFailed = true;
+                globalSettings = {};
+            }
+            updateUISettings();
+
+            try {
+                const prodSnap = await withTimeout(window.dbGet(window.dbRef(window.db, 'products')), FB_TIMEOUT);
+                globalProducts = prodSnap.exists() ? normalizeProducts(prodSnap.val()) : [];
+                renderProducts();
+            } catch (e) {
+                console.error('Products load error', e);
+                globalProducts = [];
+                showGridMessage('fas fa-exclamation-triangle', 'প্রোডাক্ট লোড করা যায়নি',
+                    'ডাটাবেস থেকে তথ্য আনা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।', true);
+            }
+
+            if (settingsFailed) showNotif('সেটিংস লোড করা যায়নি', true);
+        }
+
+        // ===== UPDATE SETTINGS =====
+        function updateUISettings() {
+            const siteName = (typeof globalSettings.siteName === 'string') ? globalSettings.siteName.trim() : '';
+            document.getElementById('siteNameDisplay').textContent = siteName || 'স্টোর';
+            document.getElementById('footerSiteName').textContent = siteName || 'স্টোর';
+            document.getElementById('heroTitle').textContent = siteName || 'স্বাগতম';
+            document.title = siteName || 'Store';
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+            // Payment number (only shown when configured)
+            const pn = (globalSettings.paymentNumber !== undefined && globalSettings.paymentNumber !== null)
+                ? String(globalSettings.paymentNumber).trim() : '';
+            document.getElementById('adminPaymentNumber').textContent = pn;
+            document.getElementById('paymentNumberRow').style.display = pn ? '' : 'none';
+            document.getElementById('paymentNoteRow').style.display = pn ? '' : 'none';
+            document.getElementById('paymentMissingRow').style.display = pn ? 'none' : '';
+
+            // Social links (hidden when not configured / invalid)
+            const tgLink = document.getElementById('footerTelegramLink');
+            const waLink = document.getElementById('footerWhatsappLink');
+            const tg = getTelegramInfo();
+            if (tg) { tgLink.href = tg.url; tgLink.style.display = ''; } else { tgLink.style.display = 'none'; }
+
+            const waDigits = (globalSettings.whatsapp !== undefined && globalSettings.whatsapp !== null)
+                ? String(globalSettings.whatsapp).replace(/\D/g, '') : '';
+            if (waDigits.length >= 8 && waDigits.length <= 15) {
+                waLink.href = 'https://wa.me/' + waDigits;
+                waLink.style.display = '';
+            } else {
+                waLink.style.display = 'none';
+            }
+            document.getElementById('footerSocial').style.display = (tg || (waDigits.length >= 8 && waDigits.length <= 15)) ? '' : 'none';
+        }
+
+        // ===== RENDER PRODUCTS =====
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+
+            if (globalProducts.length === 0) {
+                showGridMessage('fas fa-box-open', 'কোনো প্রোডাক্ট পাওয়া যায়নি',
+                    'এই মুহূর্তে কোনো প্রোডাক্ট নেই।', false);
+                return;
+            }
+
+            grid.innerHTML = globalProducts.map(p => {
+                const price = Number(p.price);
+                const oldPrice = Number(p.oldPrice);
+                let discount = Number(p.discount) || 0;
+                if (!discount && oldPrice > 0 && price > 0 && oldPrice > price) {
+                    discount = Math.round(((oldPrice - price) / oldPrice) * 100);
+                }
+                const out = isOutOfStock(p);
+                const name = (p.name === undefined || p.name === null || String(p.name) === '') ? 'নামহীন প্রোডাক্ট' : p.name;
+                const imgUrl = safeImageUrl(p.image);
+                const imgHTML = imgUrl
+                    ? `<img class="card-img" src="${esc(imgUrl)}" alt="${esc(name)}" data-icon="${esc(safeIcon(p.icon))}">`
+                    : `<i class="${esc(safeIcon(p.icon))} icon-fallback"></i>`;
+                const rating = ratingHTML(p);
+                const stockText = out ? '০' : ((p.stock !== undefined && p.stock !== null && p.stock !== '') ? esc(p.stock) : '∞');
+                const id = esc(p.id);
+
+                return `
+                    <div class="product-card">
+                        <div class="card-image-wrap">
+                            ${imgHTML}
+                            ${discount > 0 ? `<div class="badge-discount">${esc(discount)}% ছাড়</div>` : ''}
+                            <div class="badge-stock ${out ? 'out' : ''}">স্টক: ${stockText} টি</div>
+                        </div>
+                        <div class="card-content">
+                            ${rating ? `<div class="card-rating">${rating}</div>` : ''}
+                            <h3 class="card-title">${esc(name)}</h3>
+                            <div class="card-price-box">
+                                ${oldPrice > 0 ? `<span class="card-old-price">৳${esc(p.oldPrice)}</span>` : ''}
+                                <span class="card-new-price">৳${esc(p.price === undefined || p.price === null ? '' : p.price)}</span>
+                            </div>
+                            ${out
+                                ? `<button class="card-btn btn-out-of-stock" disabled><i class="fas fa-ban"></i> Out of Stock</button>`
+                                : `<button class="card-btn btn-view-details" data-action="details" data-id="${id}"><i class="fas fa-info-circle"></i> View Details</button>
+                                   <div class="card-actions">
+                                       <button class="card-btn btn-buy" data-action="buy" data-id="${id}"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+                                       <button class="card-btn btn-tg" data-action="telegram" data-id="${id}"><i class="fab fa-telegram"></i> Telegram Buy</button>
+                                   </div>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Broken images fall back to the product icon
+            grid.querySelectorAll('img.card-img').forEach(img => {
+                img.addEventListener('error', () => {
+                    const i = document.createElement('i');
+                    i.className = safeIcon(img.getAttribute('data-icon')) + ' icon-fallback';
+                    img.replaceWith(i);
+                }, { once: true });
+            });
+        }
+
+        // ===== VIEW DETAILS =====
+        function viewProductDetails(id) {
+            const p = findProduct(id);
+            if (!p) { showNotif('প্রোডাক্ট পাওয়া যায়নি', true); return; }
+            currentProduct = p;
+
+            const name = (p.name === undefined || p.name === null || String(p.name) === '') ? 'নামহীন প্রোডাক্ট' : String(p.name);
+
+            // Image (validated URL, DOM-built)
+            const imgWrap = document.getElementById('detailImageWrap');
+            imgWrap.textContent = '';
+            const showIcon = () => {
+                imgWrap.textContent = '';
+                const i = document.createElement('i');
+                i.className = safeIcon(p.icon);
+                imgWrap.appendChild(i);
+            };
+            const url = safeImageUrl(p.image);
+            if (url) {
+                const img = document.createElement('img');
+                img.alt = name;
+                img.addEventListener('error', showIcon, { once: true });
+                img.src = url;
+                imgWrap.appendChild(img);
+            } else {
+                showIcon();
+            }
+
+            document.getElementById('detailTitle').textContent = name;
+            document.getElementById('detailPrice').textContent = '৳' + (p.price === undefined || p.price === null ? '' : p.price);
+            document.getElementById('detailOldPrice').textContent = Number(p.oldPrice) > 0 ? '৳' + p.oldPrice : '';
+            const descText = (p.description === undefined || p.description === null) ? '' : String(p.description).trim();
+            document.getElementById('detailDesc').textContent = descText;
+            document.getElementById('detailDescCard').style.display = descText ? '' : 'none';
+
+            const ratingEl = document.getElementById('detailRating');
+            const rHTML = ratingHTML(p);
+            ratingEl.innerHTML = rHTML;
+            ratingEl.style.display = rHTML ? '' : 'none';
+
+            const fList = document.getElementById('detailFeatures');
+            fList.textContent = '';
+            const feats = normalizeFeatures(p.features);
+            feats.forEach(f => {
+                const li = document.createElement('li');
+                const i = document.createElement('i');
+                i.className = 'fas fa-check-circle';
+                const t = document.createElement('span');
+                t.textContent = f;
+                li.appendChild(i);
+                li.appendChild(t);
+                fList.appendChild(li);
+            });
+            document.getElementById('detailFeaturesCard').style.display = feats.length ? '' : 'none';
+
+            document.getElementById('productDetailModal').classList.add('active');
+        }
+
+        // ===== TELEGRAM BUY =====
+        function telegramBuy(id) {
+            const p = findProduct(id !== undefined ? id : (currentProduct && currentProduct.id));
+            if (!p) { showNotif('প্রোডাক্ট পাওয়া যায়নি', true); return; }
+
+            const tg = getTelegramInfo();
+            if (!tg) {
+                showNotif('টেলিগ্রাম যোগাযোগ বর্তমানে উপলব্ধ নেই।', true);
+                return;
+            }
+            const text = [
+                'Hello, I want to buy this product:',
+                'Product: ' + String(p.name === undefined || p.name === null ? '' : p.name),
+                'Product ID: ' + p.id,
+                'Price: ৳' + (p.price === undefined || p.price === null ? '' : p.price)
+            ].join('\n');
+            openExternal(tg.url + '?text=' + encodeURIComponent(text));
+        }
+
+        // ===== CHECKOUT =====
+        function openCheckoutForm(id) {
+            const p = findProduct(id !== undefined ? id : (currentProduct && currentProduct.id));
+            if (!p) { showNotif('প্রোডাক্ট পাওয়া যায়নি', true); return; }
+            if (isOutOfStock(p)) { showNotif('এই প্রোডাক্টটি স্টকে নেই', true); return; }
+            const price = priceNum(p);
+            if (isNaN(price)) { showNotif('এই প্রোডাক্টের মূল্য সঠিক নয়, অর্ডার করা যাচ্ছে না', true); return; }
+
+            // A different product means a different order
+            if (!checkoutProduct || String(checkoutProduct.id) !== String(p.id)) pendingOrder = null;
+            checkoutProduct = p;
+
+            const name = (p.name === undefined || p.name === null) ? '' : String(p.name);
+            document.getElementById('orderProductName').value = name;
+            document.getElementById('orderProductPrice').value = price;
+            document.getElementById('checkoutProductName').textContent = name;
+            document.getElementById('checkoutProductPrice').textContent = '৳' + price;
+
+            document.getElementById('productDetailModal').classList.remove('active');
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        // ===== SUBMIT ORDER =====
+        async function submitOrder(e) {
+            e.preventDefault();
+            if (isSubmitting) return;
+
+            const p = checkoutProduct;
+            if (!p) { showNotif('প্রথমে একটি প্রোডাক্ট নির্বাচন করুন', true); return; }
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const payment = document.getElementById('payment').value;
+            const price = priceNum(p);
+
+            if (name.length < 2 || name.length > 100) { showNotif('সঠিক নাম লিখুন', true); return; }
+            if (!/^01\d{9}$/.test(phone)) { showNotif('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01XXXXXXXXX)', true); return; }
+            if (!['bKash', 'Nagad', 'Rocket'].includes(payment)) { showNotif('পেমেন্ট মেথড সিলেক্ট করুন', true); return; }
+            if (isNaN(price)) { showNotif('প্রোডাক্টের মূল্য সঠিক নয়', true); return; }
+            if (!isReady() || !window.dbPush || !window.dbSet) {
+                showNotif('ডাটাবেস সংযোগ নেই। অর্ডার জমা হয়নি, আবার চেষ্টা করুন।', true);
+                return;
+            }
+
+            isSubmitting = true;
+            const btn = document.getElementById('submitOrderBtn');
+            const btnHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> জমা হচ্ছে...';
+
+            try {
+                // Firebase-safe key (no '#'); the visible order ID stays a separate field.
+                // Reused on retry so a retry overwrites the same record instead of duplicating it.
+                if (!pendingOrder) {
+                    const newRef = window.dbPush(window.dbRef(window.db, 'orders'));
+                    pendingOrder = {
+                        key: newRef.key,
+                        orderId: '#TE-' + Math.floor(100000 + Math.random() * 900000)
+                    };
+                }
+
+                const orderData = {
+                    orderId: pendingOrder.orderId,
+                    name: name,
+                    phone: phone,
+                    payment: payment,
+                    product: (p.name === undefined || p.name === null) ? '' : String(p.name),
+                    productId: String(p.id),
+                    price: price,
+                    amount: price,
+                    status: 'pending',
+                    date: new Date().toISOString()
+                };
+
+                // Success is shown only after the server confirms the write
+                await withTimeout(window.dbSet(window.dbRef(window.db, 'orders/' + pendingOrder.key), orderData), FB_TIMEOUT);
+
+                // Read the record back to confirm it really exists in Firebase (best effort)
+                try {
+                    const chk = await withTimeout(window.dbGet(window.dbRef(window.db, 'orders/' + pendingOrder.key)), FB_TIMEOUT);
+                    if (!chk.exists()) throw new Error('verify-failed');
+                } catch (verr) {
+                    if (verr && verr.message === 'verify-failed') throw verr;
+                    /* read blocked by rules or slow network: the write itself was already confirmed */
+                }
+
+                const doneId = pendingOrder.orderId;
+                try {
+                    localStorage.setItem('lastOrderPhone', phone);
+                    localStorage.setItem('lastOrderId', doneId);
+                } catch (err) { /* storage unavailable */ }
+
+                pendingOrder = null;
+                checkoutProduct = null;
+                document.getElementById('orderForm').reset();
+                document.getElementById('orderIdDisplay').textContent = doneId;
+                document.getElementById('checkoutModal').classList.remove('active');
+                document.getElementById('successModal').classList.add('active');
+                showNotif('অর্ডার সফলভাবে জমা হয়েছে!');
+            } catch (err) {
+                console.error('Firebase order save error', err);
+                const msg = (err && err.message === 'timeout')
+                    ? 'সংযোগ নিশ্চিত করা যায়নি, অর্ডার জমা হয়েছে কি না নিশ্চিত নয়। আবার চেষ্টা করুন।'
+                    : 'অর্ডার জমা হয়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+                showNotif(msg, true);
+            } finally {
+                isSubmitting = false;
+                btn.disabled = false;
+                btn.innerHTML = btnHTML;
+            }
+        }
+
+        // ===== TRACKING =====
+        function openTrackingModal() {
+            document.getElementById('trackingModal').classList.add('active');
+            let lastPhone = '';
+            try { lastPhone = localStorage.getItem('lastOrderPhone') || ''; } catch (e) { /* ignore */ }
+            const input = document.getElementById('trackPhone');
+            if (lastPhone && !input.value) {
+                input.value = lastPhone;
+                trackOrders();
+            }
+        }
+
+        function trackMessage(html, color) {
+            document.getElementById('orderResult').innerHTML =
+                `<div style="text-align:center; padding:20px; color:${color};">${html}</div>`;
+        }
+
+        function normOrderId(v) {
+            return String(v === undefined || v === null ? '' : v).replace(/[^a-z0-9]/gi, '').toUpperCase();
+        }
+
+        // Bangladeshi mobile numbers: accepts 01XXXXXXXXX, 8801XXXXXXXXX, +8801XXXXXXXXX
+        function normPhone(v) {
+            let d = String(v === undefined || v === null ? '' : v).replace(/\D/g, '');
+            if (d.startsWith('880')) d = d.slice(2);
+            if (d.length === 10 && d.startsWith('1')) d = '0' + d;
+            return d;
+        }
+
+        // Open the tracker prefilled with the order that was just placed
+        function trackLastOrder() {
+            closeModal('successModal');
+            let lp = '', lid = '';
+            try { lp = localStorage.getItem('lastOrderPhone') || ''; lid = localStorage.getItem('lastOrderId') || ''; } catch (e) { /* ignore */ }
+            document.getElementById('trackPhone').value = lp;
+            document.getElementById('trackOrderId').value = lid;
+            document.getElementById('trackingModal').classList.add('active');
+            if (lp) trackOrders();
+        }
+
+        async function trackOrders() {
+            const phone = normPhone(document.getElementById('trackPhone').value);
+            const orderIdRaw = document.getElementById('trackOrderId').value.trim();
+            const orderIdInput = normOrderId(orderIdRaw);
+            const resultDiv = document.getElementById('orderResult');
+
+            if (!/^01\d{9}$/.test(phone)) {
+                trackMessage('সঠিক ১১ ডিজিটের নম্বর দিন (01XXXXXXXXX)', 'var(--danger)');
+                return;
+            }
+            if (!isReady() || !window.dbQuery) {
+                trackMessage('ডাটাবেস সংযোগ নেই। কিছুক্ষণ পরে আবার চেষ্টা করুন।', 'var(--danger)');
+                return;
+            }
+
+            trackMessage('<i class="fas fa-spinner fa-spin"></i> খোঁজা হচ্ছে...', 'var(--primary)');
+
+            const found = new Map(); // key -> order (de-duplicates across strategies)
+            const collect = (snap) => {
+                if (!snap || !snap.exists()) return;
+                const data = snap.val();
+                if (!data || typeof data !== 'object') return;
+                Object.entries(data).forEach(([k, o]) => {
+                    if (o && typeof o === 'object') found.set(k, o);
+                });
+            };
+            const runQuery = async (child, value) => {
+                const q = window.dbQuery(window.dbRef(window.db, 'orders'), window.dbOrderByChild(child), window.dbEqualTo(value));
+                collect(await withTimeout(window.dbGet(q), FB_TIMEOUT));
+            };
+
+            let lastErr = null;
+            let anySucceeded = false;
+            const attempt = async (fn) => {
+                try { await fn(); anySucceeded = true; } catch (err) { lastErr = err; console.warn('Tracking lookup failed', err); }
+            };
+
+            // 1) indexed lookups by phone (string and number, with common formats)
+            const phoneVariants = [phone, '+88' + phone, '88' + phone];
+            for (const v of phoneVariants) await attempt(() => runQuery('phone', v));
+            await attempt(() => runQuery('phone', Number(phone)));
+
+            // 2) indexed lookup by order ID when one was typed
+            if (orderIdInput) {
+                const digits = orderIdInput.replace(/^TE/, '');
+                const idVariants = ['#TE-' + digits, 'TE-' + digits, '#' + orderIdRaw.replace(/^#/, ''), orderIdRaw];
+                for (const v of new Set(idVariants)) await attempt(() => runQuery('orderId', v));
+            }
+
+            const phoneOk = (o) => normPhone(o.phone) === phone;
+            const idOk = (o, k) => !orderIdInput || normOrderId(o.orderId) === orderIdInput || normOrderId(k) === orderIdInput;
+            const pick = () => Array.from(found.entries()).filter(([k, o]) => phoneOk(o) && idOk(o, k)).map(([k, o]) => o);
+
+            let matched = pick();
+
+            // 3) nothing yet: scan the orders node and match locally (handles odd formats / missing index)
+            if (matched.length === 0) {
+                await attempt(async () => {
+                    collect(await withTimeout(window.dbGet(window.dbRef(window.db, 'orders')), FB_TIMEOUT));
+                });
+                matched = pick();
+            }
+
+            if (matched.length === 0 && !anySucceeded && lastErr) {
+                const denied = /permission/i.test(String(lastErr.message || lastErr.code || ''));
+                trackMessage(denied
+                    ? 'অর্ডার দেখার অনুমতি নেই।'
+                    : 'অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।', 'var(--danger)');
+                return;
+            }
+
+            if (matched.length === 0) {
+                trackMessage('<i class="fas fa-circle-info" style="font-size:28px; display:block; margin-bottom:8px;"></i>এই মোবাইল নম্বর' + (orderIdInput ? ' ও Order ID' : '') + ' দিয়ে কোনো অর্ডার পাওয়া যায়নি। তথ্য আবার যাচাই করে চেষ্টা করুন।', '#64748b');
+                return;
+            }
+
+            matched.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            const labels = {
+                pending: 'Pending', confirmed: 'Confirmed', delivered: 'Delivered', cancelled: 'Cancelled'
+            };
+
+            resultDiv.innerHTML = matched.map(order => {
+                const status = String(order.status === undefined || order.status === null ? 'pending' : order.status).trim().toLowerCase() || 'pending';
+                const known = Object.prototype.hasOwnProperty.call(labels, status);
+                const badge = `<span class="status-badge status-${known ? status : 'pending'}">${esc(known ? labels[status] : order.status)}</span>`;
+                const d = new Date(order.date);
+                const dateText = isNaN(d.getTime()) ? '' : d.toLocaleDateString('bn-BD');
+
+                return `
+                    <div class="order-status-card">
+                        <div class="order-status-header">
+                            <strong style="color:var(--primary);">${esc(order.orderId)}</strong>
+                            ${badge}
+                        </div>
+                        <div class="order-info-row">
+                            <span style="color:#64748b;">নাম:</span>
+                            <strong>${esc(order.name)}</strong>
+                        </div>
+                        <div class="order-info-row">
+                            <span style="color:#64748b;">প্রোডাক্ট:</span>
+                            <strong>${esc(order.product)}</strong>
+                        </div>
+                        ${order.productId !== undefined && order.productId !== null && order.productId !== '' ? `
+                        <div class="order-info-row">
+                            <span style="color:#64748b;">প্রোডাক্ট ID:</span>
+                            <strong>${esc(order.productId)}</strong>
+                        </div>` : ''}
+                        <div class="order-info-row">
+                            <span style="color:#64748b;">মূল্য:</span>
+                            <strong style="color:var(--primary);">৳${esc(order.price !== undefined ? order.price : order.amount)}</strong>
+                        </div>
+                        ${order.payment ? `
+                        <div class="order-info-row">
+                            <span style="color:#64748b;">পেমেন্ট:</span>
+                            <strong>${esc(order.payment)}</strong>
+                        </div>` : ''}
+                        ${dateText ? `
+                        <div class="order-info-row">
+                            <span style="color:#64748b;">তারিখ:</span>
+                            <strong>${esc(dateText)}</strong>
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== EVENT WIRING =====
+        document.getElementById('productGrid').addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn || btn.disabled) return;
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (action === 'details') viewProductDetails(id);
+            else if (action === 'buy') openCheckoutForm(id);
+            else if (action === 'telegram') telegramBuy(id);
+        });
+
+        ['phone', 'trackPhone'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 11);
+            });
+        });
+
+        ['trackPhone', 'trackOrderId'].forEach(id => {
+            document.getElementById(id).addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); trackOrders(); }
+            });
+        });
+
+        // Start App
+        window.addEventListener('load', initApp);
+    </script>
+
+</body>
+</html>
